@@ -1,0 +1,68 @@
+name: mail_alain
+description: "Une messagerie conviviale"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Core packages (fully cross-platform)
+  dio: ^5.11.1
+  provider: ^6.1.5+1
+
+  enough_mail:
+  flutter_widget_from_html_core:
+  vsc_quill_delta_to_html:
+  file_picker: ^11.0.3
+  flutter_quill:
+  googleapis_auth:
+  super_drag_and_drop: ^0.9.1
+
+  # OS integration / UX helpers
+  url_launcher: ^6.3.2
+  awesome_notifications: ^0.12.1
+  path: ^1.9.1
+  collection: ^1.19.1
+  async: ^2.13.1
+
+  # Data persistence (cross-platform)
+  shared_preferences: ^2.5.5
+  path_provider: ^2.1.6
+  flutter_secure_storage: 10.3.4
+
+  # Remote database and networking
+  http: ^1.6.0
+
+   # Utilities
+  intl: ^0.20.3
+  uuid: ^4.6.0
+  desktop_drop: ^0.8.4
+  open_filex: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: any
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icons/
+    - assets/images/
+
+flutter_launcher_icons:
+  image_path: "assets/icons/app_icon.png"
+  android: true
+  web:
+    generate: true
+  windows:
+    generate: true
+    icon_size: 256

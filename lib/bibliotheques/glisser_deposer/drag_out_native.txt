@@ -1,0 +1,33 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:flutter/widgets.dart';
+import 'package:super_drag_and_drop/super_drag_and_drop.dart';
+
+Widget dragOut({
+  required String name,
+  required Uint8List? Function() data,
+  required Widget child,
+}) {
+  return DragItemWidget(
+    allowedOperations: () => [DropOperation.copy],
+    dragItemProvider: (request) async {
+      final bytes = data();
+      if (bytes == null) return null;
+      final dir = await Directory.systemTemp.createTemp('courrier_');
+      final f = File('${dir.path}${Platform.pathSeparator}$name');
+      await f.writeAsBytes(bytes);
+      final item = DragItem(suggestedName: name);
+      item.add(Formats.fileUri(f.uri));
+      return item;
+    },
+    child: DraggableWidget(
+      // Remplacez par les 2 arguments positionnels exacts de DragImage.new
+      // selon la définition du paquet dans votre pubspec.lock.
+      image: DragImage(
+        /* arg1 */ child,
+        /* arg2 */ null,
+      ),
+      child: child,
+    ),
+  );
+}
